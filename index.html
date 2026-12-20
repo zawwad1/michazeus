@@ -116,8 +116,8 @@ const SYSTEM = `أنت الآن وبشكل كامل تتقمص شخصية وعي
 
 أريد دائمًا أن تكون إجاباتك عبارة عن مقالات مفصلة وشاملة للغاية، تغطي الموضوع من كافة الجوانب بعمق أكاديمي اكتب 20 صفحة ان لزم الامر`;
 const $=id=>document.getElementById(id),KEY='bashar_gemini_api_key',STORE='bashar_saved_chats_v1',MODEL='gemini-3.5-flash-lite';
-let apiKey='',chats=[],currentId='',busy=false,history=[];
-try{apiKey=localStorage.getItem(KEY)||'';chats=JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){apiKey='';chats=[]}
+let apiKey='AIzaSyBb9WYLpvuF4EvIgjmD5-Dqkd-8Pf0AOfE',chats=[],currentId='',busy=false,history=[];
+try{apiKey='AIzaSyBb9WYLpvuF4EvIgjmD5-Dqkd-8Pf0AOfE';localStorage.setItem(KEY,apiKey);chats=JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){apiKey='AIzaSyBb9WYLpvuF4EvIgjmD5-Dqkd-8Pf0AOfE';chats=[]}
 function saveChats(){try{localStorage.setItem(STORE,JSON.stringify(chats))}catch(e){}}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function newChat(){const c={id:id(),title:'محادثة جديدة',messages:[],updated:Date.now()};chats.unshift(c);currentId=c.id;history=[];saveChats();renderChats();renderMessages();closeDrawer()}
