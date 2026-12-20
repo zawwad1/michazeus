@@ -19,6 +19,9 @@ button,textarea{font:inherit}
 .top{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:rgba(255,255,255,.62);border-bottom:1px solid rgba(255,255,255,.7);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
 .brand{display:flex;align-items:center;justify-content:center;direction:ltr}.brand img{display:block;width:190px;height:48px;object-fit:contain}
 .topbtn{font-family:"IBM Plex Arabic",sans-serif;font-size:18px;font-weight:700;border:1px solid rgba(255,255,255,.78);background:rgba(255,255,255,.7);color:#13131a;border-radius:10px;padding:9px 14px;cursor:pointer;backdrop-filter:blur(12px)}
+.menu-icon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:42px;height:42px;padding:0;color:#33343b}
+.menu-icon span{display:block;width:17px;height:1.6px;border-radius:2px;background:currentColor;transition:background .2s}
+body.dark .menu-icon{color:#f0f1f5!important}
 .stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:18px 22px 14px;background:transparent}
 .caption{display:none}
 .messages{width:min(980px,100%);flex:1;min-height:100px;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:10px 2px 18px;background:transparent;border:0;border-radius:0;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;overscroll-behavior:contain;overflow-anchor:auto}.messages::-webkit-scrollbar,.chatlist::-webkit-scrollbar{display:none;width:0;height:0}
@@ -139,7 +142,7 @@ body.dark .shade{background:rgba(0,0,0,.48)}
 <body>
 <video class="background-video" autoplay muted loop playsinline preload="none" aria-hidden="true"><source src="Person_rowing_boat_on_ocean_08a60b7d.mp4" type="video/mp4"></video>
 <div class="app">
-<header class="top"><button class="topbtn iconbtn" id="openChats" aria-label="القائمة" title="القائمة">☰</button><div class="brand"><img src="mikanos-logo.svg" alt=""></div><button class="topbtn iconbtn" id="newChatTop" aria-label="محادثة جديدة" title="محادثة جديدة">＋</button></header>
+<header class="top"><button class="topbtn iconbtn menu-icon" id="openChats" aria-label="القائمة" title="القائمة"><span></span><span></span><span></span></button><div class="brand"><img src="mikanos-logo.svg" alt=""></div><button class="topbtn iconbtn" id="newChatTop" aria-label="محادثة جديدة" title="محادثة جديدة">＋</button></header>
 <section class="stage">
 <div class="messages" id="messages"></div>
 <div class="composer"><div class="compose"><textarea id="prompt" rows="1" placeholder="تحدث مع عقلك الأعلى..." aria-label="رسالتك"></textarea><button class="send" id="send" aria-label="إرسال">➤</button></div></div>
