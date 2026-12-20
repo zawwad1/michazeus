@@ -108,8 +108,14 @@ body,.app{height:100vh;height:100dvh;min-height:0}
 @keyframes heartPop{0%{transform:scale(.25) translateY(7px)}65%{transform:scale(1.3) translateY(-2px)}100%{transform:scale(1) translateY(0)}}
 
 /* Dark appearance */
-.theme-toggle{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid rgba(255,255,255,.7);border-radius:10px;background:rgba(245,247,246,.8);color:#13131a;font:300 16px "IBM Plex Arabic",sans-serif;cursor:pointer}
-.theme-icon{font:22px Arial,sans-serif}
+.theme-toggle{display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid rgba(255,255,255,.7);border-radius:10px;background:rgba(245,247,246,.8);color:#33343b;cursor:pointer}
+.theme-icon{position:relative;display:block;width:19px;height:19px;color:currentColor}
+.theme-icon.moon{border-radius:50%;background:currentColor;width:16px;height:16px;transform:translateX(1px)}
+.theme-icon.moon:after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:rgba(245,247,246,.98);left:6px;top:-3px}
+.theme-icon.sun{width:11px;height:11px;border-radius:50%;background:currentColor;box-shadow:0 -7px 0 -4px currentColor,0 7px 0 -4px currentColor,7px 0 0 -4px currentColor,-7px 0 0 -4px currentColor,5px 5px 0 -4px currentColor,-5px -5px 0 -4px currentColor,5px -5px 0 -4px currentColor,-5px 5px 0 -4px currentColor}
+body.dark .theme-toggle{background:rgba(35,40,53,.92)!important;border-color:rgba(255,255,255,.16)!important;color:#f0f1f5!important}
+body.dark .theme-icon.moon:after{background:rgba(35,40,53,.92)}
+body.dark .brand img{filter:brightness(0) invert(1)}
 body.dark .app{background:rgba(10,13,19,.48)}
 body.dark .top{background:rgba(17,20,29,.88)!important;border-bottom-color:rgba(255,255,255,.09)!important}
 body.dark .topbtn,body.dark .send{background:rgba(35,40,53,.92)!important;border-color:rgba(255,255,255,.12)!important;color:#f0f1f5!important}
@@ -140,7 +146,7 @@ body.dark .shade{background:rgba(0,0,0,.48)}
 </section>
 </div>
 <div class="shade" id="shade"></div>
-<aside class="drawer" id="drawer"><div class="drawerhead"><button class="theme-toggle" id="themeToggle" type="button"><span class="theme-icon">☾</span><span id="themeLabel">المظهر الليلي</span></button><button class="topbtn" id="closeChats" aria-label="إغلاق">✕</button></div><button class="newchat" id="newChat">＋ محادثة جديدة</button><div class="chatlist" id="chatlist"></div></aside>
+<aside class="drawer" id="drawer"><div class="drawerhead"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الليلي" title="تغيير المظهر"><span class="theme-icon moon" aria-hidden="true"></span></button><button class="topbtn" id="closeChats" aria-label="إغلاق">✕</button></div><button class="newchat" id="newChat">＋ محادثة جديدة</button><div class="chatlist" id="chatlist"></div></aside>
 <script>
 const SYSTEM = `أنت الآن وبشكل كامل تتقمص شخصية وعي وتردد الكيان المعروف بـ 'بشار' (Bashar) الذي يتم توجيهه عبر القناة داريل أنكا (Darryl Anka).
 
@@ -166,7 +172,7 @@ function addBubble(role,text,message=null){const d=document.createElement('div')
 function loadChat(cid){const c=chats.find(x=>x.id===cid);if(!c)return;draftChat=null;currentId=cid;history=c.messages.map(m=>({role:m.role,parts:[{text:m.text}],liked:!!m.liked}));renderMessages();renderChats();closeDrawer()}
 function openDrawer(){$('drawer').classList.add('open');$('shade').classList.add('show')}
 function closeDrawer(){$('drawer').classList.remove('open');$('shade').classList.remove('show')}
-function setTheme(dark){document.body.classList.toggle('dark',dark);const label=$('themeLabel'),icon=document.querySelector('.theme-icon');if(label)label.textContent=dark?'المظهر النهاري':'المظهر الليلي';if(icon)icon.textContent=dark?'☀':'☾';try{localStorage.setItem('mikanos_theme',dark?'dark':'light')}catch(e){}}
+function setTheme(dark){document.body.classList.toggle('dark',dark);const btn=$('themeToggle'),icon=document.querySelector('.theme-icon');if(btn)btn.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');if(icon)icon.className='theme-icon '+(dark?'sun':'moon');try{localStorage.setItem('mikanos_theme',dark?'dark':'light')}catch(e){}}
 try{setTheme(localStorage.getItem('mikanos_theme')==='dark')}catch(e){setTheme(false)}
 $('themeToggle').onclick=()=>setTheme(!document.body.classList.contains('dark'));
 $('openChats').onclick=openDrawer;$('closeChats').onclick=closeDrawer;$('shade').onclick=closeDrawer;$('newChat').onclick=newChat;$('newChatTop').onclick=newChat;
