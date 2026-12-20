@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#13131a">
 <meta name="msapplication-navbutton-color" content="#13131a">
 <title>BASHAR</title>
@@ -50,6 +50,48 @@ body,button,textarea,.msg,.error,.drawer,.drawerhead strong,.chatpick,.delchat,.
 @media(max-width:600px){.top{padding:0 12px}.stage{padding:12px 12px 8px}.msg{max-width:96%;font-size:22px}.msg.model:before{font-size:17px}.composer{padding-bottom:8px}}
 .top,.msg,.compose,.drawer,.error,.topbtn{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .background-video{transform:translateZ(0);will-change:transform}
+
+/* Responsive mobile layout */
+html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,.app{height:100vh;height:100dvh;min-height:0}
+.background-video{pointer-events:none}
+@media(max-width:700px){
+  .top{height:56px;padding:0 10px;gap:8px;display:grid;grid-template-columns:1fr auto 1fr}
+  .brand{font-size:15px;letter-spacing:2px;justify-self:center}
+  .topbtn{font-size:13px;padding:7px 9px;border-radius:9px;white-space:nowrap;min-height:38px}
+  #openChats{justify-self:start}
+  #newChatTop{justify-self:end}
+  .stage{padding:7px 9px calc(7px + env(safe-area-inset-bottom));gap:0}
+  .messages{width:100%;min-height:0;gap:10px;padding:8px 1px 14px;overscroll-behavior-y:contain}
+  .msg{max-width:94%;font-size:17px;line-height:1.9;padding:11px 13px;border-radius:15px;box-shadow:0 4px 16px rgba(20,30,35,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .msg.user{border-radius:15px 15px 15px 5px}
+  .msg.model{border-radius:15px 15px 5px 15px}
+  .msg.model:before{font-size:12px;letter-spacing:1.5px;margin-bottom:4px}
+  .error{font-size:12px;max-width:96%;padding:9px 11px}
+  .composer{width:100%;padding:6px 0 0}
+  .compose{gap:6px;padding:5px 6px;border-radius:15px;align-items:flex-end;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  textarea{font-size:16px;line-height:1.65;min-height:42px;max-height:112px;padding:9px 8px}
+  .send{width:42px;height:42px;min-width:42px;border-radius:11px;font-size:19px}
+  .drawer{height:100vh;height:100dvh;width:min(340px,88vw);padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+  .drawerhead strong{font-size:17px}
+  .newchat{font-size:15px;padding:10px}
+  .chatpick{font-size:15px;padding:10px}
+  .delchat{min-width:38px;min-height:38px}
+}
+@media(max-width:380px){
+  .top{padding:0 7px;gap:5px}
+  .topbtn{font-size:12px;padding:6px 7px}
+  .brand{font-size:14px;letter-spacing:1.5px}
+  .stage{padding-left:7px;padding-right:7px}
+  .msg{max-width:97%;font-size:16px;padding:10px 11px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .top{height:46px}
+  .stage{padding-top:4px}
+  .composer{padding-top:3px}
+  textarea{max-height:72px}
+}
+
 </style>
 </head>
 <body>
@@ -95,3 +137,5 @@ window.addEventListener('load',()=>{const bg=document.querySelector('.background
 </script>
 </body>
 </html>
+
+[executed on device: ZaidGT (5f4c1986-71e5-4780-ad7c-5af63ad5f495)]
