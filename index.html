@@ -137,6 +137,23 @@ body.dark .theme-toggle{background:rgba(39,45,60,.95)!important;border-color:rgb
 body.dark .error{background:rgba(45,35,40,.96)!important;border-color:rgba(255,255,255,.12)!important;color:#ffe4e4!important}
 body.dark .shade{background:rgba(0,0,0,.48)}
 
+
+/* Message actions: visible, inside each bubble */
+.msg-wrap{max-width:min(88%,850px);width:fit-content;gap:0}
+.msg-wrap .msg{max-width:100%;width:100%;padding-bottom:10px}
+.msg-actions{display:flex;align-items:center;gap:9px;padding:8px 4px 0;margin-top:8px;border-top:1px solid rgba(60,70,75,.14);opacity:1!important}
+.msg-action{width:34px;height:32px;color:rgba(19,25,31,.86)!important;opacity:1!important}
+.msg-action svg{width:21px;height:21px;stroke-width:1.65}
+.msg-action:hover{background:rgba(110,125,135,.18)}
+body.dark .msg-actions{border-top-color:rgba(255,255,255,.16)}
+body.dark .msg-action{color:rgba(245,247,250,.9)!important}
+.msg-wrap.error-wrap{width:auto;max-width:90%}
+.msg-wrap.error-wrap .msg-actions{border:0;margin-top:2px;padding-top:2px}
+.send{display:flex;align-items:center;justify-content:center}
+.send svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.send.stopping{background:rgba(235,240,239,.96)}
+body.dark .send.stopping{background:rgba(45,52,67,.98)!important}
+@media(max-width:700px){.msg-wrap{max-width:94%}.msg-actions{gap:8px;padding-top:7px}.msg-action{width:34px;height:32px}.msg-action svg{width:21px;height:21px}}
 </style>
 </head>
 <body>
@@ -174,7 +191,7 @@ function renderMessages(){const box=$('messages');box.innerHTML='';if(!history.l
 let replyTarget=null;
 function iconButton(name,label,handler){const paths={copy:'<rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/>',reply:'<path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 7 7v2"/>',refresh:'<path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 0 1 4"/>'};const b=document.createElement('button');b.type='button';b.className='msg-action';b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[name]+'</svg>';b.onclick=e=>{e.stopPropagation();handler()};return b}
 function setReply(message,role){replyTarget={text:message.parts.map(p=>p.text||'').join(''),role};const preview=$('replyPreview');preview.querySelector('span').textContent=(role==='user'?'أنت: ':'ميكازيوس: ')+replyTarget.text;preview.classList.add('show');$('prompt').focus()}
-function addBubble(role,text,message=null){const wrap=document.createElement('div');wrap.className='msg-wrap '+(role==='user'?'user-wrap':role==='model'?'model-wrap':'');const d=document.createElement('div');d.className='msg '+role;const body=document.createElement('span');body.className='bubble-text';body.textContent=text;d.append(body);d._text=body;d._message=message;const heart=document.createElement('span');heart.className='reaction-heart';heart.textContent='💚';d.append(heart);if(message&&message.liked)d.classList.add('liked');let lastTap=0;const toggleLike=()=>{const item=d._message;const liked=d.classList.toggle('liked');if(item)item.liked=liked;if(liked){heart.classList.remove('pop');void heart.offsetWidth;heart.classList.add('pop')}saveCurrent()};d.addEventListener('click',e=>{if(e.target.closest('.msg-action'))return;const now=Date.now();if(now-lastTap<380){e.preventDefault();toggleLike();lastTap=0}else lastTap=now});d.addEventListener('dblclick',e=>e.preventDefault());wrap.append(d);if(message&&(role==='user'||role==='model')){const actions=document.createElement('div');actions.className='msg-actions';actions.append(iconButton('copy','نسخ الرسالة',()=>copyMessage(message)));actions.append(iconButton('reply','الرد على الرسالة',()=>setReply(message,role)));if(role==='model')actions.append(iconButton('refresh','إعادة توليد الرد',()=>regenerateMessage(message)));wrap.append(actions)}$('messages').append(wrap);d._wrap=wrap;const box=$('messages');box.scrollTo({top:box.scrollHeight,behavior:'smooth'});return d}
+function addBubble(role,text,message=null){const wrap=document.createElement('div');wrap.className='msg-wrap '+(role==='user'?'user-wrap':role==='model'?'model-wrap':'');const d=document.createElement('div');d.className='msg '+role;const body=document.createElement('span');body.className='bubble-text';body.textContent=text;d.append(body);d._text=body;d._message=message;const heart=document.createElement('span');heart.className='reaction-heart';heart.textContent='💚';d.append(heart);if(message&&message.liked)d.classList.add('liked');let lastTap=0;const toggleLike=()=>{const item=d._message;const liked=d.classList.toggle('liked');if(item)item.liked=liked;if(liked){heart.classList.remove('pop');void heart.offsetWidth;heart.classList.add('pop')}saveCurrent()};d.addEventListener('click',e=>{if(e.target.closest('.msg-action'))return;const now=Date.now();if(now-lastTap<380){e.preventDefault();toggleLike();lastTap=0}else lastTap=now});d.addEventListener('dblclick',e=>e.preventDefault());if(message&&(role==='user'||role==='model')){const actions=document.createElement('div');actions.className='msg-actions';actions.append(iconButton('copy','نسخ الرسالة',()=>copyMessage(message)));actions.append(iconButton('reply','الرد على الرسالة',()=>setReply(message,role)));if(role==='model')actions.append(iconButton('refresh','إعادة توليد الرد',()=>regenerateMessage(message)));d.append(actions)}wrap.append(d);$('messages').append(wrap);d._wrap=wrap;const box=$('messages');box.scrollTo({top:box.scrollHeight,behavior:'smooth'});return d}
 async function copyMessage(message){const value=message.parts.map(p=>p.text||'').join('');try{await navigator.clipboard.writeText(value)}catch(e){const t=document.createElement('textarea');t.value=value;document.body.append(t);t.select();document.execCommand('copy');t.remove()}}
 function clearReply(){replyTarget=null;$('replyPreview').classList.remove('show');$('replyPreview').querySelector('span').textContent=''}
 function loadChat(cid){const c=chats.find(x=>x.id===cid);if(!c)return;draftChat=null;currentId=cid;try{localStorage.setItem(ACTIVE_CHAT,cid)}catch(e){}history=c.messages.map(m=>({role:m.role,parts:[{text:m.text}],liked:!!m.liked}));renderMessages();renderChats();closeDrawer()}
