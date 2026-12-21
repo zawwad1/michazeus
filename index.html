@@ -176,6 +176,13 @@ body.dark .msg-action:hover{background:rgba(255,255,255,.09);color:#fff!importan
 body.dark .reply-preview{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.12);border-inline-start-color:rgba(170,195,210,.75);color:#f0f1f5}
 body.dark .reply-cancel:hover{background:rgba(255,255,255,.1)}
 @media(max-width:700px){.msg-actions{gap:11px}.msg-action{width:34px;height:32px}.msg-action svg{width:21px;height:21px}.reply-preview{font-size:13px}}
+
+/* Keep bubble placement independent from Arabic text direction */
+.messages{direction:ltr}
+.msg-wrap.user-wrap{align-self:flex-end;margin-left:auto;margin-right:0}
+.msg-wrap.model-wrap{align-self:flex-start;margin-left:0;margin-right:auto}
+.msg-wrap.error-wrap{align-self:flex-start;margin-left:0;margin-right:auto}
+.msg-wrap .msg{direction:rtl;text-align:right}
 </style>
 </head>
 <body>
