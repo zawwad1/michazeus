@@ -154,6 +154,28 @@ body.dark .msg-action{color:rgba(245,247,250,.9)!important}
 .send.stopping{background:rgba(235,240,239,.96)}
 body.dark .send.stopping{background:rgba(45,52,67,.98)!important}
 @media(max-width:700px){.msg-wrap{max-width:94%}.msg-actions{gap:8px;padding-top:7px}.msg-action{width:34px;height:32px}.msg-action svg{width:21px;height:21px}}
+
+/* Refined geometric line icons and inline reply context */
+.msg-actions{display:flex;align-items:center;gap:12px;padding:9px 3px 0;margin-top:9px;border-top:1px solid rgba(65,75,82,.13);opacity:1!important}
+.msg-action{width:32px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:7px;background:transparent;color:rgba(25,30,36,.82)!important;opacity:1!important;cursor:pointer;transition:background .16s ease,color .16s ease}
+.msg-action:hover{background:rgba(100,115,125,.12);color:#111820!important}
+.msg-action svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+body.dark .msg-actions{border-top-color:rgba(255,255,255,.14)}
+body.dark .msg-action{color:rgba(244,246,250,.88)!important}
+body.dark .msg-action:hover{background:rgba(255,255,255,.09);color:#fff!important}
+.compose{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.compose-main{display:flex;align-items:flex-end;gap:9px;width:100%}
+.reply-preview{display:none;align-items:center;gap:9px;width:100%;min-width:0;padding:7px 10px;border:1px solid rgba(100,115,125,.20);border-inline-start:3px solid rgba(95,125,140,.72);border-radius:10px;background:rgba(235,240,241,.48);font-size:14px;line-height:1.55;color:#343a40}
+.reply-preview.show{display:flex}
+.reply-preview .reply-copy{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.reply-preview strong{font-size:12px;font-weight:500;opacity:.7}
+.reply-preview span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reply-cancel{width:27px;height:27px;flex:none;display:flex;align-items:center;justify-content:center;border:0;border-radius:7px;background:transparent;color:inherit;cursor:pointer}
+.reply-cancel:hover{background:rgba(90,100,110,.13)}
+.reply-cancel svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round}
+body.dark .reply-preview{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.12);border-inline-start-color:rgba(170,195,210,.75);color:#f0f1f5}
+body.dark .reply-cancel:hover{background:rgba(255,255,255,.1)}
+@media(max-width:700px){.msg-actions{gap:11px}.msg-action{width:34px;height:32px}.msg-action svg{width:21px;height:21px}.reply-preview{font-size:13px}}
 </style>
 </head>
 <body>
@@ -162,7 +184,7 @@ body.dark .send.stopping{background:rgba(45,52,67,.98)!important}
 <header class="top"><button class="topbtn iconbtn menu-icon" id="openChats" aria-label="القائمة" title="القائمة"><span></span><span></span><span></span></button><div class="brand"><img src="mikanos-logo.svg" alt=""></div><button class="topbtn iconbtn" id="newChatTop" aria-label="محادثة جديدة" title="محادثة جديدة">＋</button></header>
 <section class="stage">
 <div class="messages" id="messages"></div>
-<div class="composer"><div class="reply-preview" id="replyPreview"><span></span></div><div class="compose"><textarea id="prompt" rows="1" placeholder="تحدث مع عقلك الأعلى..." aria-label="رسالتك"></textarea><button class="send" id="send" aria-label="إرسال">➤</button></div></div>
+<div class="composer"><div class="compose"><div class="reply-preview" id="replyPreview"><div class="reply-copy"><strong>الرد على</strong><span></span></div><button class="reply-cancel" type="button" id="cancelReply" aria-label="إلغاء الرد" title="إلغاء الرد"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="compose-main"><textarea id="prompt" rows="1" placeholder="تحدث مع عقلك الأعلى..." aria-label="رسالتك"></textarea><button class="send" id="send" aria-label="إرسال">➤</button></div></div></div>
 </section>
 </div>
 <div class="shade" id="shade"></div>
@@ -189,8 +211,8 @@ function commitDraft(){if(draftChat&&draftChat.id===currentId&&!chats.some(c=>c.
 function renderChats(){const box=$('chatlist');box.innerHTML='';chats.forEach(c=>{const row=document.createElement('div');row.className='chatitem';const b=document.createElement('button');b.className='chatpick'+(c.id===currentId?' active':'');b.textContent=c.title;b.title=c.title;b.onclick=()=>loadChat(c.id);const d=document.createElement('button');d.className='delchat';d.textContent='×';d.title='حذف المحادثة';d.onclick=()=>{chats=chats.filter(x=>x.id!==c.id);if(currentId===c.id){currentId='';history=[];if(chats.length)loadChat(chats[0].id);else newChat()}saveChats();renderChats()};row.append(b,d);box.append(row)})}
 function renderMessages(){const box=$('messages');box.innerHTML='';if(!history.length)return;history.forEach(m=>{addBubble(m.role==='user'?'user':'model',m.parts.map(p=>p.text||'').join(''),m)});box.scrollTo({top:box.scrollHeight,behavior:'smooth'})}
 let replyTarget=null;
-function iconButton(name,label,handler){const paths={copy:'<rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/>',reply:'<path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 7 7v2"/>',refresh:'<path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 0 1 4"/>'};const b=document.createElement('button');b.type='button';b.className='msg-action';b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[name]+'</svg>';b.onclick=e=>{e.stopPropagation();handler()};return b}
-function setReply(message,role){replyTarget={text:message.parts.map(p=>p.text||'').join(''),role};const preview=$('replyPreview');preview.querySelector('span').textContent=(role==='user'?'أنت: ':'ميكازيوس: ')+replyTarget.text;preview.classList.add('show');$('prompt').focus()}
+function iconButton(name,label,handler){const paths={copy:'<rect x="8" y="8" width="12" height="13" rx="2.2"/><path d="M16 8V5.8A1.8 1.8 0 0 0 14.2 4H5.8A1.8 1.8 0 0 0 4 5.8v10.4A1.8 1.8 0 0 0 5.8 18H8"/>',reply:'<path d="M20 20v-4.2A3.8 3.8 0 0 0 16.2 12H5"/><path d="M9 8l-4 4 4 4"/>',refresh:'<path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 0 1 4"/>'};const b=document.createElement('button');b.type='button';b.className='msg-action';b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[name]+'</svg>';b.onclick=e=>{e.stopPropagation();handler()};return b}
+function setReply(message,role){replyTarget={text:message.parts.map(p=>p.text||'').join(''),role};const preview=$('replyPreview');preview.querySelector('strong').textContent=role==='user'?'الرد على رسالتك':'الرد على ميكازيوس';preview.querySelector('span').textContent=replyTarget.text;preview.classList.add('show');$('prompt').focus()}
 function addBubble(role,text,message=null){const wrap=document.createElement('div');wrap.className='msg-wrap '+(role==='user'?'user-wrap':role==='model'?'model-wrap':'');const d=document.createElement('div');d.className='msg '+role;const body=document.createElement('span');body.className='bubble-text';body.textContent=text;d.append(body);d._text=body;d._message=message;const heart=document.createElement('span');heart.className='reaction-heart';heart.textContent='💚';d.append(heart);if(message&&message.liked)d.classList.add('liked');let lastTap=0;const toggleLike=()=>{const item=d._message;const liked=d.classList.toggle('liked');if(item)item.liked=liked;if(liked){heart.classList.remove('pop');void heart.offsetWidth;heart.classList.add('pop')}saveCurrent()};d.addEventListener('click',e=>{if(e.target.closest('.msg-action'))return;const now=Date.now();if(now-lastTap<380){e.preventDefault();toggleLike();lastTap=0}else lastTap=now});d.addEventListener('dblclick',e=>e.preventDefault());if(message&&(role==='user'||role==='model')){const actions=document.createElement('div');actions.className='msg-actions';actions.append(iconButton('copy','نسخ الرسالة',()=>copyMessage(message)));actions.append(iconButton('reply','الرد على الرسالة',()=>setReply(message,role)));if(role==='model')actions.append(iconButton('refresh','إعادة توليد الرد',()=>regenerateMessage(message)));d.append(actions)}wrap.append(d);$('messages').append(wrap);d._wrap=wrap;const box=$('messages');box.scrollTo({top:box.scrollHeight,behavior:'smooth'});return d}
 async function copyMessage(message){const value=message.parts.map(p=>p.text||'').join('');try{await navigator.clipboard.writeText(value)}catch(e){const t=document.createElement('textarea');t.value=value;document.body.append(t);t.select();document.execCommand('copy');t.remove()}}
 function clearReply(){replyTarget=null;$('replyPreview').classList.remove('show');$('replyPreview').querySelector('span').textContent=''}
@@ -212,7 +234,7 @@ function cancelPendingSend(userMessage){const index=history.indexOf(userMessage)
 function retryUserMessage(userMessage){const index=history.indexOf(userMessage);if(index<0)return;generateReply(history.slice(0,index+1),answer=>{const modelMessage={role:'model',parts:[{text:answer}],liked:false};history.push(modelMessage);commitDraft();saveCurrent();addBubble('model',answer,modelMessage)},e=>addError(e.message,()=>retryUserMessage(userMessage)),()=>cancelPendingSend(userMessage))}
 function regenerateMessage(message){const index=history.indexOf(message);if(index<0||message.role!=='model')return;const contents=history.slice(0,index);generateReply(contents,answer=>{const updated={role:'model',parts:[{text:answer}],liked:false};const oldBubble=[...$('messages').querySelectorAll('.msg.model')].find(el=>el._message===message);if(oldBubble&&oldBubble._wrap)oldBubble._wrap.remove();history.splice(index,1,updated);saveCurrent();addBubble('model',answer,updated)},e=>addError(e.message,()=>regenerateMessage(message)),()=>{})}
 async function send(){if(busy)return;let draftText=$('prompt').value.trim();if(!draftText)return;let text=draftText;if(!currentId)newChat();if(replyTarget){text='[ردا على الرسالة التالية من '+(replyTarget.role==='user'?'المستخدم':'ميكازيوس')+']\n'+replyTarget.text+'\n\n[الرد]\n'+text;clearReply()}$('prompt').value='';$('prompt').style.height='42px';const userMessage={role:'user',parts:[{text}],liked:false,_draftText:draftText};history.push(userMessage);addBubble('user',text,userMessage);commitDraft();saveCurrent();scheduleAutoLike(userMessage);retryUserMessage(userMessage)}
-$('send').onclick=()=>{if(busy)stopGeneration();else send()};$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});$('prompt').addEventListener('input',()=>{$('prompt').style.height='auto';$('prompt').style.height=Math.min($('prompt').scrollHeight,150)+'px'});
+$('cancelReply').onclick=clearReply;$('send').onclick=()=>{if(busy)stopGeneration();else send()};$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});$('prompt').addEventListener('input',()=>{$('prompt').style.height='auto';$('prompt').style.height=Math.min($('prompt').scrollHeight,150)+'px'});
 window.addEventListener('load',()=>{document.querySelectorAll('.background-video').forEach(bg=>{bg.preload='auto';bg.load();bg.play().catch(()=>{})})});
 </script>
 </body>
